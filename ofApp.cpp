@@ -95,7 +95,6 @@ void ofApp::setup() {
     occContext->Display(occShape, AIS_Shaded, 0, false);
 
     occView->FitAll(0.01, false);
-    occView->Redraw();
 }
 
 void ofApp::update() {
@@ -111,7 +110,6 @@ void ofApp::update() {
         occWntWindow->DoResize();
         occView->MustBeResized();
         occView->InvalidateImmediate();
-        occView->Redraw();
     }
 }
 
@@ -147,9 +145,6 @@ void ofApp::mouseDragged(ofMouseEventArgs& a) {
 
     mx = a.x;
     my = a.y;
-
-    occView->InvalidateImmediate();
-    occView->Redraw();
 }
 
 void ofApp::mouseReleased(ofMouseEventArgs& a) {
@@ -179,10 +174,6 @@ void ofApp::mouseScrolled(ofMouseEventArgs& a) {
     gp_Pnt newEye = center.Translated(v * dist * factor);
 
     cam->SetEye(newEye);
-
-    occView->InvalidateImmediate();
-    occView->MustBeResized();
-    occView->Redraw();
 }
 
 int main(int argc, char* argv[]) {
